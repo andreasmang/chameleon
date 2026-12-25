@@ -94,7 +94,7 @@ class Optimize:
         rtol = tol*np.linalg.norm( r )
         print( imsg, "tol={:e}".format(tol), "{:e}".format(rtol) )
 
-        if self.debug == 1:
+        if self._debug == 1:
             print( imsg, "{:>6}".format('iter'), "{:>15}".format('||r||') )
 
         for k in range( maxit ):
@@ -108,7 +108,7 @@ class Optimize:
 
             rnorm = np.linalg.norm( r )
 
-            if self.debug == 1:
+            if self._debug == 1:
                 print(imsg, "{:>6d}".format(k), "{:>15e}".format(rnorm))
 
             if rnorm < tol or rnorm < rtol:
